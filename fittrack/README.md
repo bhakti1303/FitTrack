@@ -1,16 +1,46 @@
-# React + Vite
+# FitTrack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fitness goal planner built with React. Set a goal (weight loss, weight gain or maintain), get a personalised weekly workout and diet plan, and track your daily water, meals, weight progress and reminders.
 
-Currently, two official plugins are available:
+## Features
+- Sign up / log in (data stored in the browser's localStorage)
+- Dashboard with daily water and calorie tracking, plus a motivational quote
+- Goal input with BMR / TDEE / target-calorie calculation
+- Weekly workout plan and a time-wise daily diet plan
+- Progress page to log weight entries
+- Reminders with an alarm sound
+- Newsletter sign-up form with validation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech stack
+React 19, Vite, Bootstrap 5, Axios
 
-## React Compiler
+## Getting started
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create the production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run the unit and UI tests (Vitest + React Testing Library) |
+| `npm run lint` | Run ESLint |
 
-## Expanding the ESLint configuration
+## Environment variables
+Copy `.env.example` to `.env` and adjust if needed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_WATER_GOAL_ML` | `3000` | Daily water goal shown on the dashboard |
+
+## Performance
+- `React.memo` on the dashboard forms to avoid unnecessary re-renders
+- Route-level lazy loading (`React.lazy` + `Suspense`) for code splitting
+
+## Deployment
+Build command: `npm run build`  |  Output directory: `dist`
+
+Live demo: fit-track-fresh-fitness.netlify.app

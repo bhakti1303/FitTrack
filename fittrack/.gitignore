@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Environment variables (keep secrets out of Git; share .env.example instead)
+.env
