@@ -1,11 +1,12 @@
-import { useState, useEffect, useReducer, useMemo, createContext } from 'react';
+import { useState, useEffect, useReducer, useMemo, createContext, lazy, Suspense } from 'react';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
-import GoalInput from './pages/GoalInput';
-import PlanOutput from './pages/PlanOutput';
-import Progress from './pages/Progress';
-import Reminders from './pages/Reminders';
+// Lazy loading + code splitting: these pages are downloaded only when first visited
+const GoalInput = lazy(() => import('./pages/GoalInput'));
+const PlanOutput = lazy(() => import('./pages/PlanOutput'));
+const Progress = lazy(() => import('./pages/Progress'));
+const Reminders = lazy(() => import('./pages/Reminders'));
 import Footer from './components/Footer';
 import { getCurrentUser, updateUser } from './utils/userStore';
 import { RemindersProvider } from './context/RemindersProvider';
@@ -171,7 +172,9 @@ function App() {
         <IntakeProvider key={currentUser?.email || 'guest'} user={currentUser}>
           <div className="app-container d-flex flex-column min-vh-100 w-100">
             <div className="flex-grow-1 w-100">
-              {View ? <View /> : <NotFound onHome={() => setCurrentView('dashboard')} />}
+              <Suspense fallback={<div className="text-center py-5">Loading…</div>}>
+  {View ? <View /> : <NotFound onHome={() => setCurrentView('dashboard')} />}
+</Suspense>
             </div>
             {showFooter && <Footer />}
           </div>
