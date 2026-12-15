@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect, useRef } from 'react';
+import { useContext, useState, useEffect, useRef, memo } from 'react';
 import { NavigationContext, IntakeContext } from '../App';
 import { getCurrentUser } from '../utils/userStore';
 import Navbar from '../components/Navbar';
@@ -8,7 +8,8 @@ import { calculateBMR, calculateTDEE, getTargetCalories, getDayNumber, getWeekly
 
 /* ---------- Validation rules (each returns an error string, or '' if valid) ---------- */
 const MEAL_NAME_MAX = 40;
-const WATER_GOAL_ML = 3000;
+// Read from the .env file (VITE_WATER_GOAL_ML); falls back to 3000 if it is missing
+const WATER_GOAL_ML = Number(import.meta.env.VITE_WATER_GOAL_ML) || 3000;
 
 const validateMealName = (value) => {
   const v = value.trim();
@@ -131,7 +132,10 @@ function WaterForm({ onAdd }) {
     </form>
   );
 }
-
+// React.memo: these forms skip re-rendering when Dashboard re-renders
+// but their props (the stable addWater / addMeal functions) have not changed.
+const MemoMealForm = memo(MealForm);
+const MemoWaterForm = memo(WaterForm);
 function Dashboard() {
   const { setCurrentView, currentUser: contextUser } = useContext(NavigationContext);
   // Global intake state (lives in App.jsx so it survives page changes)
@@ -337,7 +341,7 @@ function Dashboard() {
                 )}
               </div>
 
-              <WaterForm onAdd={addWater} />
+              <MemoWaterForm onAdd={addWater} />
             </div>
           </div>
 
@@ -401,7 +405,7 @@ function Dashboard() {
           <div className="col-12 col-md-6">
             <div className="app-card p-4 h-100">
               <h5 className="mb-3">LOG A MEAL</h5>
-              <MealForm onAdd={addMeal} />
+              <MemoMealForm onAdd={addMeal} />
             </div>
           </div>
 
